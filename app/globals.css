@@ -131,6 +131,24 @@ h2 em, .hero-title em { font-style: normal; color: var(--muted); }
 .detect .bl { left: 0; bottom: 0; border-width: 0 0 3px 3px; transform-origin: 0 100%; }
 .detect-label { position: absolute; left: 0; top: 100%; margin-top: 6px; background: var(--signal); color: #fff; padding: 3px 7px; font-size: 10.5px; white-space: nowrap; }
 
+/* Mot géant fantôme */
+.hero { overflow: clip; }
+.ghost-word { position: absolute; z-index: 0; right: -3vw; top: 7%; font-size: clamp(120px, 19vw, 290px); line-height: .8; font-weight: 700; letter-spacing: -.07em; color: transparent; -webkit-text-stroke: 1.5px var(--line-strong); opacity: .8; pointer-events: none; user-select: none; white-space: nowrap; }
+
+/* Étiquettes en orbite */
+.specimen { overflow: visible; }
+.orbit { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.tag { position: absolute; }
+.tag-inner { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; background: var(--surface); border: 1px solid var(--line-strong); font-size: 11px; white-space: nowrap; box-shadow: 0 8px 24px rgb(11 18 32 / .08); }
+.tag-inner i { width: 6px; height: 6px; background: var(--ink); }
+.tag.is-hot .tag-inner { border-color: var(--signal); color: var(--signal); }
+.tag.is-hot .tag-inner i { background: var(--signal); }
+.tag-0 { left: -46px; top: 22%; }
+.tag-1 { right: -38px; top: 14%; }
+.tag-2 { left: -30px; top: 58%; }
+.tag-3 { right: -52px; top: 48%; }
+.tag-4 { right: 10%; bottom: 13%; }
+
 /* ───────────── Méthode / pipeline ───────────── */
 .method { padding: clamp(64px, 9vw, 120px) 0; border-top: 1px solid var(--line); }
 .method.is-scrubbed { height: 170vh; padding: 0; }
@@ -195,6 +213,22 @@ h2 em, .hero-title em { font-style: normal; color: var(--muted); }
 .shot-cap span { color: var(--muted); font-size: 11px; text-align: right; }
 .studio-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; }
 .note { color: var(--muted); margin: 0; }
+
+/* Studio empilé (ordinateur) */
+.studio.is-stacked { height: 180vh; padding: 0; }
+.studio-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding-top: 72px; overflow: hidden; }
+.studio-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(32px, 4vw, 72px); align-items: center; }
+.studio.is-stacked .section-head { margin-bottom: 32px; }
+.studio.is-stacked h2 { font-size: clamp(32px, 3.8vw, 54px); }
+.stack-count { display: grid; gap: 2px; padding: 16px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.stack-count .mono:first-child { color: var(--signal); }
+.stack-count strong { font-size: 26px; font-weight: 600; letter-spacing: -.03em; }
+.studio.is-stacked .studio-foot { flex-direction: column; align-items: flex-start; margin-top: 0; }
+.stack { position: relative; aspect-ratio: 16 / 11.2; }
+.stack-card { position: absolute; inset: 0; will-change: transform; }
+.stack-card .shot { height: 100%; display: flex; flex-direction: column; position: relative; transform-origin: 50% 0; box-shadow: 0 -10px 40px rgb(11 18 32 / .10); }
+.stack-card .shot-img { flex: 1; aspect-ratio: auto; }
+.shot-dim { position: absolute; inset: 0; background: var(--ink); pointer-events: none; }
 
 /* ───────────── Parcours ───────────── */
 .journal { padding: clamp(80px, 10vw, 140px) 0; border-top: 1px solid var(--line); }
@@ -290,7 +324,9 @@ h2 em, .hero-title em { font-style: normal; color: var(--muted); }
   .nav a .mono { display: inline; font-size: 11px; margin-right: 6px; }
   .nav + .header-actions { margin-left: auto; }
   .hero-grid { grid-template-columns: 1fr; }
-  .specimen { max-width: 420px; width: 100%; }
+  .specimen { max-width: 420px; width: calc(100% - 40px); margin-inline: 20px; }
+  .tag-0 { left: -18px; } .tag-1 { right: -16px; } .tag-2 { left: -14px; } .tag-3 { right: -20px; }
+  .ghost-word { top: auto; bottom: 30%; font-size: 40vw; }
   .spec { grid-template-columns: 1fr 1fr; }
   .spec div { margin-right: 0; padding-right: 12px; }
   .spec div:nth-child(3) { border-left: 0; padding-left: 0; grid-column: 1 / -1; }

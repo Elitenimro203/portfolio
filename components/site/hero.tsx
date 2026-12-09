@@ -8,6 +8,15 @@ import { dict, type Locale } from '@/lib/i18n';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+// Compétences et projets réels (voir data/journey.ts). Pas de score de confiance inventé.
+const tags = [
+  { label: 'Python', dx: 6, dy: 8 },
+  { label: 'GreenGrow', dx: 8, dy: 5, hot: true },
+  { label: 'FastAPI', dx: 5, dy: 9 },
+  { label: 'PostgreSQL', dx: 7, dy: 6 },
+  { label: 'Vigie des Eaux', dx: 6, dy: 7, hot: true },
+];
+
 /** Une ligne de titre qui monte depuis un masque : le texte « s'écrit » ligne par ligne. */
 function Line({ children, i, reduce }: { children: React.ReactNode; i: number; reduce: boolean | null }) {
   return (
@@ -27,12 +36,16 @@ export function Hero({ locale }: { locale: Locale }) {
   const portraitY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '8%']);
   const fade = (delay: number) => ({ initial: reduce ? false : { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay, ease } });
   // Cadre de détection : quatre coins qui se resserrent sur le visage, comme un modèle de vision qui « verrouille » sa cible.
+  // Le mot géant glisse lentement vers la gauche quand on défile : de la profondeur, sans rien cacher.
+  const ghostX = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-18%']);
   const corner = (pos: string, i: number) => (
     <motion.i key={pos} className={`c ${pos}`} initial={reduce ? false : { opacity: 0, scale: 1.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.55, delay: 1.5 + i * 0.05, ease }} />
   );
 
   return (
     <section className="hero" ref={ref} id="contenu">
+      <motion.span className="ghost-word" aria-hidden="true" style={{ x: ghostX }}
+        initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.4 }}>DATA</motion.span>
       <div className="shell hero-grid">
         <div className="hero-copy">
           <motion.p className="kicker mono" {...fade(0.05)}><span className="dot" /> {t.file} — LOYI Peniel</motion.p>
@@ -66,6 +79,20 @@ export function Hero({ locale }: { locale: Locale }) {
               </motion.span>
             </div>
           </motion.div>
+          {/* Étiquettes en orbite : comme un modèle de vision qui reconnaît plusieurs objets, puis les suit. */}
+          <ul className="orbit" aria-hidden="true">
+            {tags.map((tag, i) => (
+              <motion.li key={tag.label} className={`tag tag-${i}${tag.hot ? ' is-hot' : ''}`}
+                initial={reduce ? false : { opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 2.15 + i * 0.12, type: 'spring', stiffness: 320, damping: 20 }}>
+                <motion.span className="tag-inner mono"
+                  animate={reduce ? undefined : { x: [0, tag.dx, 0, -tag.dx, 0], y: [0, -tag.dy, 0, tag.dy, 0] }}
+                  transition={{ duration: 9 + i * 1.3, repeat: Infinity, ease: 'easeInOut', delay: 2.6 + i * 0.12 }}>
+                  <i />{tag.label}
+                </motion.span>
+              </motion.li>
+            ))}
+          </ul>
           <figcaption className="specimen-foot mono" aria-hidden="true"><span>5.36° N · 4.01° W</span><span>Abidjan</span></figcaption>
         </motion.figure>
       </div>
