@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import './journey.css';
+import './motion.css';
 
 export const metadata: Metadata = {
   title: 'LOYI Peniel — Ingénierie logicielle, données & IA',
