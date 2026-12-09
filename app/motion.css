@@ -1,0 +1,49 @@
+/* ───────────── Motion : le flux (source → étapes → résultat) ───────────── */
+
+/* Barre de lecture */
+.scroll-progress{position:fixed;inset:0 0 auto;height:3px;z-index:50;transform-origin:0 50%;background:linear-gradient(90deg,var(--blue),var(--orange));pointer-events:none}
+
+/* Mots-clés soulignés au tracé */
+.mark{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 92%;background-size:0% .12em;padding-bottom:.04em}
+.mark.is-static{background-size:100% .12em}
+
+/* Pipeline du hero : développement → données → IA */
+.discipline-list.hero-pipeline{align-items:center;max-width:none}
+.pipeline-track{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pipeline-step{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pipeline-node{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 9px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--text);font-weight:700}
+.pipeline-node.is-growing{border-style:dashed;border-color:var(--muted);background:transparent;color:var(--muted)}
+.pipeline-node.is-growing svg{color:var(--orange)}
+.pipeline-link{position:relative;display:inline-block;width:26px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--blue) 35%,transparent);transform-origin:0 50%;overflow:visible}
+.pipeline-packet{position:absolute;top:50%;left:0;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--orange);opacity:0;animation:packet 5.4s ease-in-out infinite}
+.pipeline-aside{display:inline-flex;align-items:center;gap:6px}
+@keyframes packet{0%{left:0;opacity:0}6%{opacity:1}22%{left:calc(100% - 6px);opacity:1}28%,100%{left:calc(100% - 6px);opacity:0}}
+
+/* Cartes projet : le symbole se redresse, comme une idée qui devient un produit */
+.visual-symbol{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s}
+.project-card:hover .visual-symbol,.project-card:focus-within .visual-symbol{transform:rotate(0) translateY(-3px);background:#ffffff26}
+
+/* Chronologie : rail rempli au défilement */
+.timeline{position:relative;padding-left:34px}
+.timeline-rail{position:absolute;left:9px;top:0;bottom:0;width:2px;border-radius:2px;background:var(--line)}
+.timeline-rail-fill{position:absolute;inset:0;border-radius:2px;transform-origin:50% 0;background:linear-gradient(180deg,var(--blue),var(--orange))}
+.timeline-year{position:relative}
+.timeline-year:before{content:"";position:absolute;left:-30px;top:40px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--blue);box-sizing:border-box;z-index:1}
+
+@media(max-width:720px){
+  .hero-pipeline{max-width:none}
+  .pipeline-track{flex-wrap:nowrap}
+  .pipeline-track,.pipeline-step{gap:6px}
+  .pipeline-link{width:12px}
+  .pipeline-node{padding:4px 9px;font-size:11px}
+  .pipeline-node svg{display:none}
+  .timeline{padding-left:24px}
+  .timeline-rail{left:5px}
+  .timeline-year:before{left:-24px;top:30px}
+}
+
+/* Mouvement réduit : tout est visible et immobile */
+@media(prefers-reduced-motion:reduce){
+  .pipeline-packet{display:none}
+  .mark{background-size:100% .12em}
+}

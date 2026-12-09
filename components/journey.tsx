@@ -1,7 +1,9 @@
 'use client';
 import Link from 'next/link';
 import { ArrowDownRight, ArrowRight, Award, Briefcase, Download, GraduationCap, Rocket } from 'lucide-react';
+import { useRef } from 'react';
 import { motion } from 'motion/react';
+import { Mark, TimelineRail } from './motion-bits';
 import { journey, skillGroups, type JourneyKind } from '@/data/journey';
 import { site } from '@/data/site';
 
@@ -16,6 +18,7 @@ const kinds: Record<JourneyKind, { label: string; Icon: typeof Award }> = {
 
 export function Journey() {
   // Rendu dans le MotionConfig de portfolio.tsx (reducedMotion="user").
+  const timelineRef = useRef<HTMLOListElement>(null);
   const reveal = { initial: 'hidden', whileInView: 'visible', viewport: { once: true, amount: 0.15 }, variants: rise, transition: { duration: 0.55, ease: 'easeOut' as const } };
 
   return (
@@ -23,7 +26,7 @@ export function Journey() {
       <div className="shell journey-grid">
         <motion.div className="section-intro" {...reveal}>
           <p className="section-index">03 — Parcours &amp; compétences</p>
-          <h2>Une progression, pas un <em>inventaire.</em></h2>
+          <h2>Une progression, pas un <Mark>inventaire.</Mark></h2>
           <p>Du génie logiciel à la donnée et à l’IA : les étapes qui m’ont formé, ce que je maîtrise déjà et ce que je construis en ce moment.</p>
           <div className="journey-actions">
             {site.cv.fr && <a className="button button-small button-primary" href={site.cv.fr} download><Download size={15} /> CV (français)</a>}
@@ -52,7 +55,8 @@ export function Journey() {
 
       <div className="shell timeline-wrap">
         <p className="section-index">Chronologie</p>
-        <ol className="timeline">
+        <ol className="timeline" ref={timelineRef}>
+          <TimelineRail target={timelineRef} />
           {journey.map((group) => (
             <motion.li className="timeline-year" key={group.year} {...reveal}>
               <h3>{group.year}</h3>
