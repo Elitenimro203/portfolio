@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import './journey.css';
+import './fil-orange.css';
+import { GeistSans } from 'geist/font/sans';
 
 export const metadata: Metadata = {
   title: 'LOYI Peniel — Ingénierie logicielle, données & IA',
@@ -14,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="fr"><body>{children}</body></html>;
+  return <html lang="fr" className={GeistSans.variable}><body>{children}</body></html>;
 }

@@ -43,7 +43,7 @@ export function Journey() {
         </motion.div>
 
         <motion.aside className="principle-card" {...reveal}>
-          <div className="sun-mark" />
+          <div className="sun-mark" data-orb />
           <p>Apprendre aujourd’hui,<br />construire demain.</p>
           <span>— LOYI Peniel</span>
           <ArrowDownRight className="principle-arrow" />
