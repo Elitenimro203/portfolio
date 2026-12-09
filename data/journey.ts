@@ -1,122 +1,75 @@
 export type JourneyKind = 'formation' | 'experience' | 'certification' | 'projet';
 
+type EntryText = { period: string; title: string; place: string; detail?: string };
+
 export type JourneyEntry = {
   kind: JourneyKind;
-  /** Période ou date affichée telle quelle. */
-  period: string;
-  title: string;
-  place: string;
-  detail?: string;
-  /** Lien interne (page projet) ou externe. */
-  href?: string;
+  year: string;
+  /** Slug d'une page projet interne. */
+  project?: string;
+  fr: EntryText;
+  en: EntryText;
 };
 
-export type JourneyYear = { year: string; entries: JourneyEntry[] };
-
-// Du plus récent au plus ancien. Chaque étape apparaît une seule fois, dans l'année où elle se termine
-// ou, si elle est en cours, dans l'année la plus récente. Dates à relire avant publication.
-export const journey: JourneyYear[] = [
+// Du plus récent au plus ancien. Dates à relire avant publication.
+export const journey: JourneyEntry[] = [
   {
-    year: '2026',
-    entries: [
-      {
-        kind: 'certification',
-        period: '25 septembre 2026',
-        title: 'AI for Good Impact Initiative — Training of trainers',
-        place: 'UIT (ITU), avec IHFC / IIT Delhi, en partenariat avec Google et Giga',
-        detail: 'Atelier de formation de formateurs destiné aux enseignants en Côte d’Ivoire. Certificat de participation.',
-      },
-      {
-        kind: 'certification',
-        period: '15 août 2026',
-        title: 'Apply AI : Analyze Customer Reviews',
-        place: 'Cisco Networking Academy',
-      },
-      {
-        kind: 'projet',
-        period: 'Juin – juillet 2026',
-        title: 'GreenGrow',
-        place: 'Startup et projet de fin d’études · présenté à l’Orange Summer Challenge',
-        detail: 'Agriculture urbaine : diagnostic des maladies des plantes par IA et suivi de capteurs.',
-        href: '/projets/greengrow',
-      },
-      {
-        kind: 'projet',
-        period: '2026',
-        title: 'SIREXE Hackathon — Vigie des Eaux',
-        place: 'Équipe de cinq · thème Mines, Pétrole et Énergie',
-        detail: 'Surveillance des impacts hydriques des activités minières.',
-        href: '/projets/vigie-des-eaux',
-      },
-      {
-        kind: 'formation',
-        period: '2025 – 2027',
-        title: 'Master MBDS — Mobiquité, Big Data et Systèmes',
-        place: 'ESATIC, Abidjan',
-        detail: 'M1 en 2025, M2 en cours (2026-2027).',
-      },
-    ],
+    kind: 'certification', year: '2026',
+    fr: { period: '25 sept. 2026', title: 'AI for Good Impact Initiative — Training of trainers', place: 'UIT (ITU), avec IHFC / IIT Delhi, Google et Giga', detail: 'Formation de formateurs destinée aux enseignants en Côte d’Ivoire. Certificat de participation.' },
+    en: { period: 'Sep 25, 2026', title: 'AI for Good Impact Initiative — Training of trainers', place: 'ITU, with IHFC / IIT Delhi, Google and Giga', detail: 'Train-the-trainer workshop for teachers in Côte d’Ivoire. Certificate of participation.' },
   },
   {
-    year: '2025',
-    entries: [
-      {
-        kind: 'formation',
-        period: '2023 – 2025',
-        title: 'Licence professionnelle en développement d’applications et systèmes d’information',
-        place: 'ESATIC, Abidjan',
-        detail: 'Soutenance et obtention de la licence en 2025.',
-      },
-      {
-        kind: 'experience',
-        period: '22 janvier – 21 avril 2025',
-        title: 'Stage de développeur full-stack',
-        place: 'CODIVAL',
-        detail: 'Laravel : plateforme de gestion des incidents de sécurité, réalisée dans le cadre de la licence.',
-      },
-    ],
+    kind: 'certification', year: '2026',
+    fr: { period: '15 août 2026', title: 'Apply AI : Analyze Customer Reviews', place: 'Cisco Networking Academy' },
+    en: { period: 'Aug 15, 2026', title: 'Apply AI: Analyze Customer Reviews', place: 'Cisco Networking Academy' },
   },
   {
-    year: '2024',
-    entries: [
-      {
-        kind: 'certification',
-        period: '27 novembre 2024',
-        title: 'Je fabrique mon objet connecté',
-        place: 'Orange Digital Center · FabLab Solidaire',
-        detail: 'Atelier de 12 heures sur la conception d’un objet connecté.',
-      },
-    ],
+    kind: 'projet', year: '2026', project: 'greengrow',
+    fr: { period: 'Juin – juil. 2026', title: 'GreenGrow', place: 'Startup et projet de fin d’études · Orange Summer Challenge', detail: 'Diagnostic des maladies des plantes par IA et suivi de capteurs.' },
+    en: { period: 'Jun – Jul 2026', title: 'GreenGrow', place: 'Startup and final-year project · Orange Summer Challenge', detail: 'AI plant-disease diagnosis and sensor monitoring.' },
   },
   {
-    year: '2023',
-    entries: [
-      {
-        kind: 'projet',
-        period: '2023',
-        title: 'Projets académiques à l’ESATIC',
-        place: 'ESATIC, Abidjan',
-        detail: 'Automatisation d’un parking (React et OpenCV) et gestion d’un parc de véhicules (Windev).',
-      },
-    ],
+    kind: 'projet', year: '2026', project: 'vigie-des-eaux',
+    fr: { period: '2026', title: 'SIREXE Hackathon — Vigie des Eaux', place: 'Équipe de cinq · Mines, Pétrole et Énergie', detail: 'Surveillance des impacts hydriques des activités minières.' },
+    en: { period: '2026', title: 'SIREXE Hackathon — Vigie des Eaux', place: 'Team of five · Mining, Oil & Energy', detail: 'Monitoring the impact of mining on water.' },
   },
   {
-    year: '2019',
-    entries: [
-      {
-        kind: 'formation',
-        period: '2019 – 2022',
-        title: 'Licence en informatique, option génie logiciel',
-        place: 'UTA, Abidjan',
-      },
-    ],
+    kind: 'formation', year: '2026',
+    fr: { period: '2025 – 2027', title: 'Master MBDS — Mobiquité, Big Data et Systèmes', place: 'ESATIC, Abidjan', detail: 'M1 en 2025, M2 en cours (2026-2027).' },
+    en: { period: '2025 – 2027', title: 'MSc MBDS — Mobility, Big Data & Systems', place: 'ESATIC, Abidjan', detail: 'First year in 2025, second year in progress (2026-2027).' },
+  },
+  {
+    kind: 'formation', year: '2025',
+    fr: { period: '2023 – 2025', title: 'Licence professionnelle — Développement d’applications et SI', place: 'ESATIC, Abidjan', detail: 'Obtenue en 2025.' },
+    en: { period: '2023 – 2025', title: 'Professional Bachelor — Application development & information systems', place: 'ESATIC, Abidjan', detail: 'Graduated in 2025.' },
+  },
+  {
+    kind: 'experience', year: '2025',
+    fr: { period: 'Janv. – avr. 2025', title: 'Stage de développeur full-stack', place: 'CODIVAL', detail: 'Laravel : plateforme de gestion des incidents de sécurité.' },
+    en: { period: 'Jan – Apr 2025', title: 'Full-stack developer intern', place: 'CODIVAL', detail: 'Laravel: a security incident management platform.' },
+  },
+  {
+    kind: 'certification', year: '2024',
+    fr: { period: '27 nov. 2024', title: 'Je fabrique mon objet connecté', place: 'Orange Digital Center · FabLab Solidaire', detail: 'Atelier de 12 heures sur la conception d’un objet connecté.' },
+    en: { period: 'Nov 27, 2024', title: 'Build your own connected device', place: 'Orange Digital Center · FabLab Solidaire', detail: '12-hour IoT design workshop.' },
+  },
+  {
+    kind: 'projet', year: '2023',
+    fr: { period: '2023', title: 'Projets académiques', place: 'ESATIC, Abidjan', detail: 'Automatisation d’un parking (React et OpenCV) et gestion d’un parc de véhicules (Windev).' },
+    en: { period: '2023', title: 'Academic projects', place: 'ESATIC, Abidjan', detail: 'Parking automation (React and OpenCV) and vehicle fleet management (Windev).' },
+  },
+  {
+    kind: 'formation', year: '2022',
+    fr: { period: '2019 – 2022', title: 'Licence en informatique, option génie logiciel', place: 'UTA, Abidjan' },
+    en: { period: '2019 – 2022', title: 'Bachelor in Computer Science, software engineering', place: 'UTA, Abidjan' },
   },
 ];
 
-export type SkillGroup = { title: string; tone: 'solid' | 'growing'; items: string[] };
+/** Compétences rangées le long du pipeline donnée → modèle → produit. `growing` = en cours d'apprentissage. */
+export type PipelineStage = { key: 'data' | 'model' | 'product'; solid: string[]; growing: string[] };
 
-// Niveaux tels que déclarés. « Solides » = utilisés en projet ; « En progression » = en cours d'apprentissage.
-export const skillGroups: SkillGroup[] = [
-  { title: 'Solides', tone: 'solid', items: ['Python', 'FastAPI', 'Laravel', 'SQL', 'MongoDB', 'Git', 'HTML / CSS'] },
-  { title: 'En progression', tone: 'growing', items: ['React', 'TypeScript', 'Ingénierie des données', 'IA appliquée'] },
+export const pipeline: PipelineStage[] = [
+  { key: 'data', solid: ['SQL', 'PostgreSQL', 'MongoDB', 'Merise'], growing: ['Data engineering', 'PostGIS'] },
+  { key: 'model', solid: ['Python'], growing: ['Applied AI', 'Gemini API', 'OpenCV'] },
+  { key: 'product', solid: ['FastAPI', 'Laravel', 'Git', 'HTML / CSS'], growing: ['React', 'TypeScript', 'Next.js', 'UI design'] },
 ];

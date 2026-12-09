@@ -22,7 +22,8 @@ The portfolio is designed to make my work accessible across desktop and mobile d
 
 - **Responsive Design** — Layouts adapted to desktop, tablet, and mobile screens.
 - **Dark and Light Themes** — Switch between visual themes.
-- **Interactive Animations** — Smooth motion effects using Motion.
+- **Purposeful Motion Design** — Each animation explains something: a vision-style detection frame on the portrait, a scroll-driven Data → Model → Product pipeline, animated project illustrations, a journey thread drawn as you read. Fully respects `prefers-reduced-motion`.
+- **French & English** — `/` (FR) and `/en` (EN), with `hreflang` alternates.
 - **Project Showcase** — Structured project cards with dedicated detail pages.
 - **Centralized Project Data** — Project information managed separately from UI components.
 - **Modern Navigation** — Responsive navigation for different screen sizes.
@@ -44,8 +45,12 @@ The portfolio is designed to make my work accessible across desktop and mobile d
 portfolio/
 ├── app/                    # Routes, layouts and global styles
 ├── components/             # Portfolio UI and interactive components
+├── components/site/        # Header, hero, pipeline, work, studio, journey, contact
 ├── data/
-│   └── projects.ts         # Structured project information
+│   ├── projects.ts         # Projects (FR + EN), metrics, role, links
+│   ├── journey.ts          # Timeline + pipeline skills
+│   └── studio.ts           # Web redesign concepts
+├── lib/i18n.ts             # All interface copy, FR + EN
 ├── public/
 │   └── images/             # Portrait and project assets
 ├── package.json
@@ -89,6 +94,10 @@ To build the application for production:
 ```bash
 npm run build
 ```
+
+## ✍️ Filling in project details
+
+Each project in `data/projects.ts` has `role`, `metrics`, `learned` and `screenshots` fields, in French (`fr`) and English (`en`). They are empty on purpose: nothing is invented. In development (`npm run dev`), each project page shows a dashed note listing what is still missing; it never appears in production.
 
 ## 🧭 Project Organization
 
