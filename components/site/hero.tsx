@@ -36,7 +36,6 @@ export function Hero({ locale }: { locale: Locale }) {
           transition={{ duration: 1.4, delay: 0.2, ease }}>
           <Image src="/images/peniel-portrait-pied.png" alt={t.portraitAlt} width={512} height={1004} priority sizes="(max-width: 899px) 80vw, 40vw" />
         </motion.div>
-        <span className="hero-ed-side">{t.side}</span>
       </div>
 
       <div className="hero-ed-copy">

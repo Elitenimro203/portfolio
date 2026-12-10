@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject(slug);
   if (!p) return {};
   return {
-    title: `${p.name} — LOYI Peniel`,
+    title: `${p.name} · LOYI Peniel`,
     description: p.en.description,
     alternates: { languages: { fr: paths.project('fr', slug), en: paths.project('en', slug) } },
   };

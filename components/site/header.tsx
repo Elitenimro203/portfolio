@@ -43,8 +43,8 @@ export function Header({ locale, altHref, sections = true }: Props) {
         </Link>
         {sections && (
           <nav id="nav-principale" className="nav" aria-label="Navigation">
-            {links.map(([n, label, hash]) => (
-              <a key={hash} href={`${home === '/' ? '' : home}${hash}`} onClick={() => setOpen(false)}><span className="mono">{n}</span>{label}</a>
+            {links.map(([, label, hash]) => (
+              <a key={hash} href={`${home === '/' ? '' : home}${hash}`} onClick={() => setOpen(false)}>{label}</a>
             ))}
           </nav>
         )}

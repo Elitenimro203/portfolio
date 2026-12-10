@@ -7,7 +7,7 @@ export const paths = {
 
 const fr = {
   meta: {
-    title: 'LOYI Peniel — Ingénierie logicielle, données & IA',
+    title: 'LOYI Peniel · Data & IA',
     description: 'Portfolio de LOYI Peniel, étudiant en Master Big Data à Abidjan qui se destine à l’ingénierie IA : des projets nés de besoins concrets, de l’agriculture urbaine à la surveillance des cours d’eau.',
   },
   nav: { method: 'Méthode', work: 'Expériences', studio: 'Studio', journal: 'Parcours', contact: 'Contact', cv: 'CV', skip: 'Aller au contenu', menu: 'Menu', close: 'Fermer', lang: 'English', langShort: 'EN', themeDark: 'Activer le thème sombre', themeLight: 'Activer le thème clair' },
@@ -77,7 +77,7 @@ export type Dict = typeof fr;
 
 const en: Dict = {
   meta: {
-    title: 'LOYI Peniel — Software engineering, data & AI',
+    title: 'LOYI Peniel · Data & AI',
     description: 'Portfolio of LOYI Peniel, a Big Data master’s student in Abidjan on the path to AI engineering: projects born from real needs, from urban farming to river monitoring.',
   },
   nav: { method: 'Method', work: 'Work', studio: 'Studio', journal: 'Journey', contact: 'Contact', cv: 'CV', skip: 'Skip to content', menu: 'Menu', close: 'Close', lang: 'Français', langShort: 'FR', themeDark: 'Switch to dark theme', themeLight: 'Switch to light theme' },
