@@ -14,6 +14,10 @@ const fr = {
   hero: {
     file: 'Fiche n° 001',
     titleA: 'Je transforme', titleB: 'les données en', titleC: 'solutions qui ont', titleEm: 'du sens.',
+    title: 'Je transforme les idées en solutions qui ont', titleSense: 'du sens',
+    colA: 'Étudiant en Master Big Data (MBDS) à l’ESATIC, je me forme pour devenir ingénieur en intelligence artificielle.',
+    colB: 'Mes projets partent de données réelles (photos de plantes, cours d’eau, capteurs) pour aider des gens réels.',
+    side: 'LOYI Kouassi Peniel — Abidjan', motto: 'Code · Build · Impact',
     lead: 'Étudiant en Master Big Data à l’ESATIC, je me forme pour devenir ingénieur IA. Mes projets partent de données réelles (photos de plantes, cours d’eau, capteurs) pour aider des gens réels.',
     ctaWork: 'Voir les expériences', ctaContact: 'Me contacter',
     status: 'Statut', statusV: 'M2 MBDS, ESATIC',
@@ -79,6 +83,10 @@ const en: Dict = {
   hero: {
     file: 'File no. 001',
     titleA: 'I turn raw data', titleB: 'into solutions', titleC: 'that truly', titleEm: 'make sense.',
+    title: 'I turn ideas into solutions that', titleSense: 'make sense',
+    colA: 'A Big Data master’s student (MBDS) at ESATIC, training to become an artificial intelligence engineer.',
+    colB: 'My projects start from real data (plant photos, rivers, sensors) to help real people.',
+    side: 'LOYI Kouassi Peniel — Abidjan', motto: 'Code · Build · Impact',
     lead: 'A Big Data master’s student at ESATIC, training to become an AI engineer. My projects start from real data (plant photos, rivers, sensors) to help real people.',
     ctaWork: 'See the work', ctaContact: 'Get in touch',
     status: 'Status', statusV: 'MSc MBDS, ESATIC',
