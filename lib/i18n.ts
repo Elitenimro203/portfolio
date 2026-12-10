@@ -13,8 +13,8 @@ const fr = {
   nav: { method: 'Méthode', work: 'Expériences', studio: 'Studio', journal: 'Parcours', contact: 'Contact', cv: 'CV', skip: 'Aller au contenu', menu: 'Menu', close: 'Fermer', lang: 'English', langShort: 'EN', themeDark: 'Activer le thème sombre', themeLight: 'Activer le thème clair' },
   hero: {
     file: 'Fiche n° 001',
-    titleA: 'Je transforme', titleB: 'les données en', titleC: 'solutions qui ont', titleEm: 'du sens.',
-    lead: 'Étudiant en Master Big Data à l’ESATIC, je me forme pour devenir ingénieur IA. Mes projets partent de données réelles (photos de plantes, cours d’eau, capteurs) pour aider des gens réels.',
+    titleA: 'Je transforme', titleB: 'les idées en', titleC: 'solutions qui ont', titleEm: 'du sens.',
+    lead: 'Étudiant en Master Big Data à l’ESATIC, je me forme pour devenir ingénieur IA. Mes projets partent de problèmes réels : des bacs de culture connectés à Abidjan, des cours d’eau à surveiller, des habitudes à tenir.',
     ctaWork: 'Voir les expériences', ctaContact: 'Me contacter',
     status: 'Statut', statusV: 'M2 MBDS, ESATIC',
     seeking: 'Recherche', seekingV: 'Stage data / IA',
@@ -78,8 +78,8 @@ const en: Dict = {
   nav: { method: 'Method', work: 'Work', studio: 'Studio', journal: 'Journey', contact: 'Contact', cv: 'CV', skip: 'Skip to content', menu: 'Menu', close: 'Close', lang: 'Français', langShort: 'FR', themeDark: 'Switch to dark theme', themeLight: 'Switch to light theme' },
   hero: {
     file: 'File no. 001',
-    titleA: 'I turn raw data', titleB: 'into solutions', titleC: 'that truly', titleEm: 'make sense.',
-    lead: 'A Big Data master’s student at ESATIC, training to become an AI engineer. My projects start from real data (plant photos, rivers, sensors) to help real people.',
+    titleA: 'I turn', titleB: 'ideas into', titleC: 'solutions that', titleEm: 'make sense.',
+    lead: 'A Big Data master’s student at ESATIC, training to become an AI engineer. My projects start from real problems: connected growing beds in Abidjan, rivers to monitor, habits to keep.',
     ctaWork: 'See the work', ctaContact: 'Get in touch',
     status: 'Status', statusV: 'MSc MBDS, ESATIC',
     seeking: 'Seeking', seekingV: 'Data / AI internship',

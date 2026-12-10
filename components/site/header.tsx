@@ -44,12 +44,12 @@ export function Header({ locale, altHref, sections = true }: Props) {
         {sections && (
           <nav id="nav-principale" className="nav" aria-label="Navigation">
             {links.map(([n, label, hash]) => (
-              <a key={hash} href={`${home === '/' ? '' : home}${hash}`} onClick={() => setOpen(false)}><span className="mono">{n}</span>{label}</a>
+              <a key={hash} href={`${home === '/' ? '' : home}${hash}`} onClick={() => setOpen(false)}>{label}</a>
             ))}
           </nav>
         )}
         <div className="header-actions">
-          <Link className="lang-switch mono" href={altHref} hrefLang={locale === 'fr' ? 'en' : 'fr'} aria-label={t.lang}>{t.langShort}</Link>
+          <Link className="lang-switch" href={altHref} hrefLang={locale === 'fr' ? 'en' : 'fr'} aria-label={t.lang}>{t.langShort}</Link>
           <ThemeToggle labels={{ dark: t.themeDark, light: t.themeLight }} />
           {site.cv.fr && <a className="btn btn-ink btn-sm cv-btn" href={(locale === 'en' && site.cv.en) || site.cv.fr} download><Download size={14} /> {t.cv}</a>}
           {sections && (
@@ -59,7 +59,6 @@ export function Header({ locale, altHref, sections = true }: Props) {
           )}
         </div>
       </div>
-      <motion.div className="read-progress" style={{ scaleX: progress }} aria-hidden="true" />
     </header>
   );
 }
