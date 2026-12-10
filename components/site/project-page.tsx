@@ -5,6 +5,7 @@ import { missingFields, projects, type Project } from '@/data/projects';
 import { dict, paths, type Locale } from '@/lib/i18n';
 import { Footer } from './footer';
 import { GreenGrowLive } from './greengrow-live';
+import { VigieLive } from './vigie-live';
 import { Header } from './header';
 import { ProjectVisual } from './project-visual';
 import { Reveal } from './reveal';
@@ -17,8 +18,8 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
   const next = projects[(index + 1) % projects.length];
   const missing = process.env.NODE_ENV !== 'production' ? missingFields(project, locale) : [];
   const other: Locale = locale === 'fr' ? 'en' : 'fr';
-  // GreenGrow : la démo jouable remplace l'illustration, en grand sous le titre.
-  const live = project.slug === 'greengrow';
+  // GreenGrow et Vigie des Eaux : la démo jouable remplace l'illustration, en grand sous le titre.
+  const live = project.slug === 'greengrow' || project.slug === 'vigie-des-eaux';
 
   return (
     <>
@@ -34,7 +35,8 @@ export function ProjectPage({ project, locale }: { project: Project; locale: Loc
             </div>
             {!live && <div className="p-visual"><ProjectVisual kind={project.visual} /></div>}
           </div>
-          {live && <div className="p-live vt-gg"><GreenGrowLive locale={locale} /></div>}
+          {project.slug === 'greengrow' && <div className="p-live vt-gg"><GreenGrowLive locale={locale} /></div>}
+          {project.slug === 'vigie-des-eaux' && <div className="p-live vt-vg"><VigieLive locale={locale} /></div>}
         </section>
 
         <div className="shell p-body">

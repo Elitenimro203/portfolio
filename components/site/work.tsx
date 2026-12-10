@@ -55,7 +55,7 @@ export function Work({ locale }: { locale: Locale }) {
             const pt = p[locale];
             return (
               <motion.li key={p.slug} className="exp" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.6, delay: i * 0.05, ease }}>
-                <Link href={paths.project(locale, p.slug)} className="exp-link">
+                <Link href={paths.project(locale, p.slug)} className={`exp-link${p.slug === 'vigie-des-eaux' ? ' vt-vg' : ''}`}>
                   <span className="exp-thumb"><ProjectVisual kind={p.visual} play={!fine} /></span>
                   <span className="exp-n mono">{t.exp}-{p.number}</span>
                   <span className="exp-main"><span className="exp-name">{p.name}</span><span className="exp-desc">{pt.description}</span></span>
