@@ -1,12 +1,12 @@
 'use client';
 import Image from 'next/image';
-import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
 import { projects } from '@/data/projects';
 import { dict, paths, type Locale } from '@/lib/i18n';
 import { ProjectVisual } from './project-visual';
+import { TransitionLink as Link } from './transition-link';
 import { Reveal, SectionHead } from './reveal';
 import { useMedia, useReduce } from './use-media';
 
@@ -21,13 +21,15 @@ function Now({ locale }: { locale: Locale }) {
   const y = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-4%', '4%']);
   return (
     <figure className="now" ref={ref}>
-      <motion.div className="now-frame" initial={reduce ? false : { clipPath: 'inset(12% 8% 12% 8% round 6px)', opacity: 0.4 }}
+      <Link href={paths.project(locale, 'greengrow')} className="now-link" aria-label={t.nowLink}>
+      <motion.div className="now-frame vt-gg" initial={reduce ? false : { clipPath: 'inset(12% 8% 12% 8% round 6px)', opacity: 0.4 }}
         whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 6px)', opacity: 1 }} viewport={{ once: true, amount: 0.35 }} transition={{ duration: 1.2, ease }}>
         <motion.div className="now-img" style={{ y }}>
           <Image className="only-light" src="/images/projets/greengrow/dashboard.webp" alt={t.nowCap} width={1600} height={1000} sizes="(max-width: 899px) 100vw, 64vw" />
           <Image className="only-dark" src="/images/projets/greengrow/dashboard-sombre.webp" alt="" width={1600} height={1000} sizes="(max-width: 899px) 100vw, 64vw" />
         </motion.div>
       </motion.div>
+      </Link>
       <figcaption className="now-text">
         <p className="now-label">{t.now}</p>
         <p className="now-title">GreenGrow</p>
