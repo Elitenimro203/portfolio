@@ -34,7 +34,7 @@ export function Hero({ locale }: { locale: Locale }) {
         <motion.div className="hero-ed-portrait" style={{ y: portraitY }}
           initial={reduce ? false : { clipPath: 'inset(100% 0 0 0)' }} animate={{ clipPath: 'inset(0% 0 0 0)' }}
           transition={{ duration: 1.4, delay: 0.2, ease }}>
-          <Image src="/images/peniel-portrait.png" alt={t.portraitAlt} width={478} height={549} priority sizes="(max-width: 899px) 80vw, 40vw" />
+          <Image src="/images/peniel-portrait-pied.png" alt={t.portraitAlt} width={512} height={1004} priority sizes="(max-width: 899px) 80vw, 40vw" />
         </motion.div>
         <span className="hero-ed-side">{t.side}</span>
       </div>
