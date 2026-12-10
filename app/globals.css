@@ -367,3 +367,4 @@ h2 em { font-style: italic; color: var(--data); }
 .now-img .only-dark { display: none; }
 :root[data-theme="dark"] .now-img .only-dark { display: block; }
 :root[data-theme="dark"] .now-img .only-light { display: none; }
+@media (min-width: 900px) { .log-year { display: none; } .log-year + .log-dot { top: 7px; } }

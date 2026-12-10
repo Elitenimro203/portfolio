@@ -39,7 +39,7 @@ const fr = {
   },
   work: {
     index: '02 — Expériences',
-    title: 'Cinq expériences,', titleEm: 'un même fil : des problèmes réels.',
+    title: 'Cinq expériences, un même fil :', titleEm: 'des problèmes réels.',
     lead: 'Chaque projet est documenté comme une expérience : le problème, la méthode, ce qui a marché et ce que j’en retiens.',
     open: 'Ouvrir la fiche', exp: 'EXP',
     now: 'En ce moment', nowText: 'Je reconstruis GreenGrow en système physique : des bacs connectés (ESP32), des capteurs reliés en MQTT sur TLS et ce tableau de bord servi par FastAPI.', nowCap: 'Tableau de bord GreenGrow, données de capteurs simulées.', nowLink: 'Lire la fiche GreenGrow',
@@ -109,7 +109,7 @@ const en: Dict = {
   },
   work: {
     index: '02 — Work',
-    title: 'Five experiments,', titleEm: 'one thread: real problems.',
+    title: 'Five experiments, one thread:', titleEm: 'real problems.',
     lead: 'Each project is written up like an experiment: the problem, the method, what worked and what I took away.',
     open: 'Open the file', exp: 'EXP',
     now: 'Right now', nowText: 'I am rebuilding GreenGrow as a physical system: connected planters (ESP32), sensors over MQTT/TLS and this dashboard served by FastAPI.', nowCap: 'GreenGrow dashboard, simulated sensor data.', nowLink: 'Read the GreenGrow file',
