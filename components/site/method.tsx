@@ -41,18 +41,16 @@ export function Method({ locale }: { locale: Locale }) {
                 return (
                   <li key={stage.key} className={`stage${active(i) ? ' is-on' : ''}`}>
                     <span className="node" aria-hidden="true" />
-                    <p className="stage-n mono">0{i + 1} / 03</p>
+                    <p className="stage-n">{['i', 'ii', 'iii'][i]}.</p>
                     <h3>{s.name}</h3>
                     <p className="stage-verb">{s.verb}</p>
-                    <ul className="chips">
-                      {stage.solid.map((k) => <li key={k} className="chip mono">● {skillLabel(k, locale)}</li>)}
-                      {stage.growing.map((k) => <li key={k} className="chip chip-growing mono">○ {skillLabel(k, locale)}</li>)}
-                    </ul>
+                    <p className="stage-proof"><span>{t.proofLabel}</span>{s.proof}</p>
+                    <p className="stage-skills">{stage.solid.map((k) => skillLabel(k, locale)).join(', ')}</p>
+                    <p className="stage-learning"><span>{t.learning}</span> {stage.growing.map((k) => skillLabel(k, locale)).join(', ')}</p>
                   </li>
                 );
               })}
             </ol>
-            <p className="legend mono"><span>● {t.solid}</span><span>○ {t.growing}</span></p>
           </div>
         </div>
       </div>

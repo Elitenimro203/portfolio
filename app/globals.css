@@ -117,10 +117,6 @@ h2 em, .hero-title em { font-style: normal; color: var(--muted); }
 .stage-n { color: var(--muted); margin: 0; }
 .stage h3 { font-size: clamp(30px, 3.4vw, 48px); letter-spacing: -.045em; font-weight: 600; margin: 6px 0 4px; line-height: 1; }
 .stage-verb { color: var(--muted); margin: 0 0 20px; }
-.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 11.5px; background: var(--surface); }
-.chip-growing { border-style: dashed; background: transparent; color: var(--muted); }
-.legend { display: flex; gap: 20px; color: var(--muted); margin: 36px 0 0; }
 
 /* ───────────── Expériences ───────────── */
 .work { padding: clamp(80px, 10vw, 140px) 0; border-top: 1px solid var(--line); }
@@ -140,44 +136,16 @@ h2 em, .hero-title em { font-style: normal; color: var(--muted); }
 .exp-arrow { grid-area: arrow; display: grid; place-items: center; transition: transform .35s var(--ease), color .2s; }
 .exp-link:hover .exp-name { transform: translateX(10px); }
 .exp-link:hover .exp-arrow { transform: rotate(45deg); color: var(--signal); }
-.exp-float { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 5; }
-.exp-float-card { width: 260px; transform-origin: 0 0; translate: 24px -50%; background: var(--surface); border: 1px solid var(--line-strong); box-shadow: 0 24px 60px rgb(11 18 32 / .14); color: var(--ink); }
-.exp-float-card .pv { display: block; width: 100%; height: auto; }
-.exp-float-card span { display: block; padding: 8px 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
 .pv { color: var(--ink); }
 
 /* ───────────── Studio ───────────── */
 .studio { padding: clamp(80px, 10vw, 140px) 0; border-top: 1px solid var(--line); }
 .shot-wrap { list-style: none; }
 .studio-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); }
-.shot { background: var(--surface); border: 1px solid var(--line-strong); overflow: hidden; }
-.shot-bar { display: flex; align-items: center; gap: 5px; padding: 8px 10px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 10.5px; }
-.shot-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
-.shot-bar span { margin-left: 8px; }
-.shot-img { overflow: hidden; aspect-ratio: 16 / 10; }
-.shot-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease); }
-.shot:hover .shot-img img { transform: scale(1.04); }
-.shot-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 12px 14px; border-top: 1px solid var(--line); }
-.shot-cap strong { font-weight: 600; letter-spacing: -.02em; }
-.shot-cap span { color: var(--muted); font-size: 11px; text-align: right; }
 .studio-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; }
 .note { color: var(--muted); margin: 0; }
 
 /* Studio empilé (ordinateur) */
-.studio.is-stacked { height: 180vh; padding: 0; }
-.studio-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding-top: 72px; overflow: hidden; }
-.studio-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(32px, 4vw, 72px); align-items: center; }
-.studio.is-stacked .section-head { margin-bottom: 32px; }
-.studio.is-stacked h2 { font-size: clamp(32px, 3.8vw, 54px); }
-.stack-count { display: grid; gap: 2px; padding: 16px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); margin-bottom: 20px; }
-.stack-count .mono:first-child { color: var(--signal); }
-.stack-count strong { font-size: 26px; font-weight: 600; letter-spacing: -.03em; }
-.studio.is-stacked .studio-foot { flex-direction: column; align-items: flex-start; margin-top: 0; }
-.stack { position: relative; aspect-ratio: 16 / 11.2; }
-.stack-card { position: absolute; inset: 0; will-change: transform; }
-.stack-card .shot { height: 100%; display: flex; flex-direction: column; position: relative; transform-origin: 50% 0; box-shadow: 0 -10px 40px rgb(11 18 32 / .10); }
-.stack-card .shot-img { flex: 1; aspect-ratio: auto; }
-.shot-dim { position: absolute; inset: 0; background: var(--ink); pointer-events: none; }
 
 /* ───────────── Parcours ───────────── */
 .journal { padding: clamp(80px, 10vw, 140px) 0; border-top: 1px solid var(--line); }
@@ -341,3 +309,67 @@ h2 em, .hero-title em { font-style: normal; color: var(--muted); }
 .sign-name-word { display: block; font-weight: 800; font-size: clamp(110px, 23.5vw, 420px); line-height: .8; letter-spacing: -.075em; color: var(--data); white-space: nowrap; user-select: none; clip-path: inset(-100vh -20px 0 -20px); padding-bottom: .02em; }
 .sign-name-word .li { display: inline-block; position: relative; }
 .sign-name-word .ball { position: absolute; left: 50%; top: -.035em; width: .2em; height: .2em; margin-left: -.1em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffb25f, var(--signal) 70%); box-shadow: 0 .06em .14em color-mix(in srgb, var(--signal) 30%, transparent); }
+
+
+/* ───────────── Titres de section : même serif que l'accueil ───────────── */
+h2 { font-family: var(--font-serif), Georgia, serif; font-weight: 340; letter-spacing: -.025em; line-height: 1.02; font-size: clamp(38px, 5.2vw, 76px); max-width: 17ch; }
+h2 em { font-style: italic; color: var(--data); }
+.index.mono { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.index.mono::first-letter { color: var(--signal); }
+
+/* Méthode */
+.method h2 { font-size: clamp(36px, 4.4vw, 64px); }
+.stage-n { font-family: var(--font-serif), serif; font-style: italic; font-size: 22px; color: var(--signal); margin: 0; }
+.stage h3 { font-family: var(--font-serif), serif; font-weight: 340; letter-spacing: -.02em; font-size: clamp(36px, 3.6vw, 54px); }
+.stage-verb { margin-bottom: 18px; }
+.stage-proof { margin: 0 0 16px; font-size: 15px; line-height: 1.55; max-width: 34ch; }
+.stage-proof span, .stage-learning span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.stage-skills { margin: 0 0 10px; font-size: 14px; font-weight: 500; padding-top: 14px; border-top: 1px solid var(--line); max-width: 34ch; }
+.stage-learning { margin: 0; font-size: 14px; color: var(--muted); max-width: 34ch; }
+.stage-learning span { display: inline; }
+.stage-learning span::after { content: " :"; }
+
+/* Expériences : GreenGrow en tête */
+.now { margin: 0 0 clamp(56px, 7vw, 96px); display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: end; }
+.now-frame { overflow: hidden; border-radius: 6px; box-shadow: 0 40px 80px -40px rgb(11 18 32 / .35), 0 0 0 1px var(--line); background: var(--surface); }
+.now-img { scale: 1.08; }
+.now-img img { display: block; width: 100%; height: auto; }
+.now-label { margin: 0 0 6px; font-size: 13px; color: var(--signal); }
+.now-title { margin: 0 0 14px; font-family: var(--font-serif), serif; font-weight: 340; font-size: clamp(40px, 4vw, 60px); line-height: 1; letter-spacing: -.02em; }
+.now-body { margin: 0 0 22px; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+.now-cap { margin: 22px 0 0; font-size: 12px; color: var(--muted); }
+.exp-name { font-family: var(--font-serif), serif; font-weight: 360; letter-spacing: -.02em; font-size: clamp(30px, 3.2vw, 46px); }
+
+/* Studio : galerie */
+.gallery { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.gallery-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.gallery-list button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 34px 1fr; grid-template-areas: "n name" "n sector"; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--muted); transition: color .3s; }
+.gallery-list button:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+.g-n { grid-area: n; font-size: 12px; padding-top: 10px; }
+.g-name { grid-area: name; font-family: var(--font-serif), serif; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.1; letter-spacing: -.015em; transition: transform .45s var(--ease); }
+.g-sector { grid-area: sector; font-size: 13px; margin-top: 2px; }
+.gallery-list button.is-on, .gallery-list button:hover { color: var(--ink); }
+.gallery-list button.is-on .g-n { color: var(--signal); }
+.gallery-list button.is-on .g-name { transform: translateX(8px); }
+.gallery-frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; background: var(--surface); box-shadow: 0 40px 80px -40px rgb(11 18 32 / .35), 0 0 0 1px var(--line); }
+.gallery-img { position: absolute; inset: 0; }
+.gallery-img img, .studio-grid img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.gallery-cap { display: flex; justify-content: space-between; gap: 16px; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.gallery-cap strong { color: var(--ink); font-weight: 500; }
+.studio-grid { display: none; }
+.studio-foot .note { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+/* Parcours : grande année */
+.big-year { font-family: var(--font-serif), serif; font-style: italic; font-weight: 300; font-size: clamp(90px, 11vw, 180px); line-height: 1; color: var(--data); letter-spacing: -.03em; height: 1.05em; overflow: hidden; margin: 8px 0 28px; }
+.big-year span { display: inline-block; }
+
+@media (max-width: 899px) {
+  .now { grid-template-columns: 1fr; }
+  .gallery { display: none; }
+  .studio-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  .big-year { display: none; }
+}
+.log-item h3 { font-family: var(--font-serif), serif; font-weight: 400; font-size: 25px; letter-spacing: -.01em; line-height: 1.15; }
+.now-img .only-dark { display: none; }
+:root[data-theme="dark"] .now-img .only-dark { display: block; }
+:root[data-theme="dark"] .now-img .only-light { display: none; }

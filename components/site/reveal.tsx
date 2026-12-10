@@ -4,10 +4,10 @@ import { motion } from 'motion/react';
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** Apparition discrète à l'entrée dans l'écran (une seule fois). */
-export function Reveal({ children, delay = 0, className, as = 'div' }: { children: React.ReactNode; delay?: number; className?: string; as?: 'div' | 'li' | 'p' }) {
+export function Reveal({ children, delay = 0, className, as = 'div', ...rest }: { children: React.ReactNode; delay?: number; className?: string; as?: 'div' | 'li' | 'p'; [k: `data-${string}`]: string }) {
   const Tag = motion[as];
   return (
-    <Tag className={className} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, delay, ease }}>
+    <Tag className={className} {...rest} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, delay, ease }}>
       {children}
     </Tag>
   );
